@@ -67,7 +67,19 @@
 
       <div class="atab-content active" id="atab-visao">
         <div class="stat-grid" id="admin-stats"></div>
-        <div class="section-title">Todos os veículos</div>
+        <div class="section-title" style="display:flex;justify-content:space-between;align-items:center">Todos os veículos
+          <button class="btn-edit" onclick="toggleAddCar()"><i class="ti ti-plus"></i> Adicionar carro</button>
+        </div>
+        <div class="edit-inline" id="add-car-form" style="margin-bottom:1rem">
+          <div class="form-row"><label>Nome do veículo <span class="req">*</span></label><input type="text" id="nc-name" placeholder="ex: Nissan Sentra 2014"/></div>
+          <div class="form-grid">
+            <div class="form-row"><label>Valor investido ($)</label><input type="number" id="nc-invested" placeholder="0.00" step="0.01" min="0"/></div>
+            <div class="form-row"><label>Investidor</label><select id="nc-inv"></select></div>
+          </div>
+          <button class="save-btn" onclick="addCar()"><i class="ti ti-check"></i> Salvar carro</button>
+          <div class="err-msg" id="nc-err"></div>
+        </div>
+        <div class="success-msg" id="nc-ok"><i class="ti ti-circle-check"></i> Carro adicionado!</div>
         <div id="admin-cars"></div>
       </div>
 
